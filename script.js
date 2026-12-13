@@ -121,20 +121,26 @@ window.addEventListener("scroll", () => {
 });
 
 // =========================================================
-// 6. CONTACT FORM
-//    GitHub Pages has no server, so we open the visitor's email
-//    app with the message already written (a "mailto" link).
+// 6. CONTACT FORM  (sends the message straight to your email)
+//    Uses Web3Forms. Put your Access Key in index.html,
+//    in the hidden "access_key" field of the form.
 // =========================================================
-const MY_EMAIL = "Suhaypmaxamed15@gmail.com";
+const MY_EMAIL = "Suhaypmaxamed15@gmail.com"; // shown only if sending fails
 const form = document.getElementById("contactForm");
 const statusEl = document.getElementById("formStatus");
+const submitBtn = form.querySelector('button[type="submit"]');
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault(); // stop the page from reloading
 
-  const name = form.name.value.trim();
-  const email = form.email.value.trim();
-  const message = form.message.value.trim();
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+  const accessKey = form.querySelector('input[name="access_key"]').value;
+  const botcheck = form.querySelector('input[name="botcheck"]');
+
+  // Spam trap: real visitors never tick this hidden box
+  if (botcheck && botcheck.checked) return;
 
   // Validation: check the input before using it
   const emailLooksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -144,13 +150,52 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  const subject = encodeURIComponent("Portfolio message from " + name);
-  const body = encodeURIComponent(message + "\n\nFrom: " + name + " (" + email + ")");
-  window.location.href = "mailto:" + MY_EMAIL + "?subject=" + subject + "&body=" + body;
+  // Safety check: the Access Key must be added first
+  if (!accessKey || accessKey === "YOUR_ACCESS_KEY_HERE") {
+    statusEl.textContent = "The form is not set up yet. Please email me directly at " + MY_EMAIL + ".";
+    statusEl.className = "small error";
+    return;
+  }
 
-  statusEl.textContent = "Opening your email app...";
-  statusEl.className = "small ok";
-  form.reset();
+  const originalText = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending...";
+  statusEl.textContent = "";
+  statusEl.className = "small";
+
+  try {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+      },
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject: "New message from my portfolio website",
+        from_name: "Portfolio Website",
+        name: name,
+        email: email,
+        message: message,
+      }),
+    });
+
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      statusEl.textContent = "Thank you! Your message has been sent.";
+      statusEl.className = "small ok";
+      form.reset();
+    } else {
+      throw new Error(result.message || "Sending failed");
+    }
+  } catch (error) {
+    statusEl.textContent = "Sorry, the message could not be sent. Please email me directly at " + MY_EMAIL + ".";
+    statusEl.className = "small error";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+  }
 });
 
 // =========================================================
