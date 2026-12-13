@@ -246,6 +246,21 @@ a.contact-card:hover { transform: translateX(6px); border-color: var(--accent); 
 .footer { text-align: center; padding: 30px 0; border-top: 1px solid var(--border); color: var(--muted); }
 .footer p { margin: 0 0 4px; }
 
+/* Social icons (footer) */
+.socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 18px; }
+.social {
+  width: 46px; height: 46px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--card); border: 1px solid var(--border);
+  color: var(--muted);
+  transition: transform 0.25s, color 0.25s, border-color 0.25s, background 0.25s;
+}
+.social svg { width: 22px; height: 22px; fill: currentColor; }
+.social:hover { transform: translateY(-4px); color: #fff; border-color: transparent; }
+.social--facebook:hover  { background: #1877f2; }
+.social--instagram:hover { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+.social--tiktok:hover    { background: #000; }
+.social--whatsapp:hover  { background: #25d366; }
+
 /* =========================================================
    7. SCROLL ANIMATION
    ========================================================= */
