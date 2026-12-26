@@ -80,16 +80,31 @@ function type() {
 type();
 
 // =========================================================
-// 4. SCROLL REVEAL ANIMATION
+// 4. SCROLL REVEAL ANIMATION (cards appear one after another)
 // =========================================================
 const revealEls = document.querySelectorAll(".reveal");
+
+// Items inside the same group get a small delay, one after another
+document.querySelectorAll(".skills, .contact__cards, .roadmap, .timeline").forEach((group) => {
+  group.querySelectorAll(":scope > .reveal").forEach((el, i) => {
+    const step = group.classList.contains("skills") ? i % 3 : i;
+    el.style.setProperty("--delay", step * 110 + "ms");
+  });
+});
+
+function markVisible(el) {
+  const delay = parseInt(el.style.getPropertyValue("--delay"), 10) || 0;
+  el.classList.add("visible");
+  // After the entrance is over, hover effects become fast again
+  setTimeout(() => el.classList.add("revealed"), delay + 900);
+}
 
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
+          markVisible(entry.target);
           observer.unobserve(entry.target); // animate only once
         }
       });
@@ -99,7 +114,7 @@ if ("IntersectionObserver" in window) {
   revealEls.forEach((el) => revealObserver.observe(el));
 } else {
   // Very old browsers: just show everything
-  revealEls.forEach((el) => el.classList.add("visible"));
+  revealEls.forEach((el) => el.classList.add("visible", "revealed"));
 }
 
 // =========================================================
@@ -122,7 +137,7 @@ window.addEventListener("scroll", () => {
 
 // =========================================================
 // 6. CONTACT FORM  (sends the message straight to your email)
-//    Uses Web3Forms. Put your Access Key in index.html,
+//    Uses Web3Forms. Your Access Key is in index.html,
 //    in the hidden "access_key" field of the form.
 // =========================================================
 const MY_EMAIL = "Suhaypmaxamed15@gmail.com"; // shown only if sending fails
@@ -213,3 +228,46 @@ toTop.addEventListener("click", () => {
 // 8. FOOTER YEAR (updates itself every year)
 // =========================================================
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// =========================================================
+// 9. SCROLL EFFECTS
+//    - the thin progress line under the menu
+//    - the orange line of the Journey (Education) that grows
+// =========================================================
+const timeline = document.querySelector(".timeline");
+const timelineItems = document.querySelectorAll(".timeline__item");
+
+function updateScrollEffects() {
+  // Progress line under the navigation bar
+  const maxScroll = root.scrollHeight - window.innerHeight;
+  const percent = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+  root.style.setProperty("--scroll", percent + "%");
+
+  // The Journey line and its dots
+  if (timeline) {
+    const trigger = window.innerHeight * 0.65;
+    const rect = timeline.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (trigger - rect.top) / rect.height));
+    timeline.style.setProperty("--progress", progress * 100 + "%");
+
+    timelineItems.forEach((item) => {
+      const top = item.getBoundingClientRect().top;
+      item.classList.toggle("reached", top < trigger);
+    });
+  }
+}
+
+window.addEventListener("scroll", updateScrollEffects, { passive: true });
+window.addEventListener("resize", updateScrollEffects);
+updateScrollEffects();
+
+// =========================================================
+// 10. CARD GLOW (a soft light follows the mouse over cards)
+// =========================================================
+document.querySelectorAll(".skill-card, .project, .roadmap li, .contact-card").forEach((el) => {
+  el.addEventListener("pointermove", (event) => {
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mx", event.clientX - rect.left + "px");
+    el.style.setProperty("--my", event.clientY - rect.top + "px");
+  });
+});
