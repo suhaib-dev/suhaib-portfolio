@@ -1,20 +1,20 @@
 /* =========================================================
    1. VARIABLES (colours, fonts) - change the look here
-   Palette: Navy + Orange
+   Palette: Black + Orange
    ========================================================= */
 :root {
-  --bg: #0a1224;
-  --bg-alt: #0e1a33;
-  --card: #12203f;
-  --border: #223660;
-  --text: #eef2fb;
-  --muted: #9fb0d0;
+  --bg: #070707;
+  --bg-alt: #0e0e0f;
+  --card: #151516;
+  --border: #2a2a2e;
+  --text: #f4f4f5;
+  --muted: #a3a3ab;
   --accent: #ff8a2b;
   --accent-2: #ffb84d;
   --on-accent: #1a0e02;
   --sky: #6aa8ff;
   --mint: #5fd3a1;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
   --radius: 16px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --mono: "JetBrains Mono", Consolas, monospace;
