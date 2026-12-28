@@ -225,127 +225,118 @@
       </div>
     </section>
 
-    <!-- ============ PROJECTS ============ -->
+       <!-- ============ PROJECTS ============ -->
     <section id="projects" class="section section--alt">
       <div class="container">
         <p class="section__tag">04 · Projects</p>
         <h2>What I have built</h2>
+        <p class="section__lead">
+          A selection of my academic, practice and team projects.
+        </p>
 
-        <article class="project reveal">
-          <!-- Screenshot: upload your picture as images/tayasiir.png (until then the icon shows) -->
-          <div class="project__shot">
-            <span class="project__shot-fallback" aria-hidden="true">🎓<small>Tayasiir Academy</small></span>
-            <img src="tayasiir-academy-portfolio.webp" alt="Screenshot of the Tayasiir Academy Management System"
-                 loading="lazy" onerror="this.style.display='none'">
-          </div>
+        <div class="projects-grid">
 
-          <div class="project__head">
-            <div>
-              <span class="badge badge--using">Completed</span>
-              <h3>Tayasiir Academy Management System</h3>
+          <!-- ===== Tayasiir Academy ===== -->
+          <article class="project project--card reveal">
+            <div class="project__shot">
+              <span class="project__shot-fallback" aria-hidden="true">🎓<small>Tayasiir Academy</small></span>
+              <img src="tayasiir-academy-portfolio.webp" alt="Screenshot of the Tayasiir Academy Management System"
+                   loading="lazy" onerror="this.style.display='none'">
             </div>
-          </div>
-          <p>
-            A desktop application for managing the daily work of an academy: students,
-            teachers, courses, payments and reports. It was also the subject of my
-            academic thesis, which I completed and defended, so the database design,
-            interface, diagrams and written documentation all agree with one another.
-          </p>
-
-          <div class="project__grid">
-            <div>
-              <h4>Modules</h4>
-              <ul class="checklist">
-                <li>Dashboard</li>
-                <li>Students</li>
-                <li>Teachers</li>
-                <li>Courses</li>
-                <li>Payments</li>
-                <li>Reports</li>
-                <li>User &amp; administrator management</li>
-              </ul>
+            <span class="badge badge--using">Completed · Thesis project</span>
+            <h3>Tayasiir Academy Management System</h3>
+            <p>
+              A desktop system for managing students, teachers, courses, payments
+              and reports. Completed and defended as my academic thesis.
+            </p>
+            <div class="tags">
+              <span>C#</span>
+              <span>Windows Forms</span>
+              <span>Guna UI</span>
+              <span>SQL Server</span>
             </div>
-            <div>
-              <h4>Technology</h4>
-              <div class="tags">
-                <span>C#</span>
-                <span>Windows Forms</span>
-                <span>Guna UI</span>
-                <span>SQL Server 2022</span>
-                <span>Visual Studio</span>
-              </div>
-              <h4>What it taught me</h4>
-              <p class="small">
-                Software development is more than writing code: it means analysing
-                requirements, designing the database, building the interface, testing,
-                and documenting the whole system.
-              </p>
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- ===== Hargeisa Super-market (practice project) ===== -->
-        <article class="project reveal">
-          <!-- Screenshot: upload your picture as images/hargeisa-supermarket.png (until then the icon shows) -->
-          <div class="project__shot">
-            <span class="project__shot-fallback" aria-hidden="true">🛒<small>Hargeisa Super-market</small></span>
-            <img src="greenHargeisaSuperMarket.png" alt="Screenshot of the Hargeisa Super-market web app"
-                 loading="lazy" onerror="this.style.display='none'">
-          </div>
-
-          <div class="project__head">
-            <div>
-              <span class="badge badge--studied">Practice project</span>
-              <h3>Hargeisa Super-market Web App</h3>
+          <!-- ===== Hargeisa Super-market ===== -->
+          <article class="project project--card reveal">
+            <div class="project__shot">
+              <span class="project__shot-fallback" aria-hidden="true">🛒<small>Hargeisa Super-market</small></span>
+              <img src="greenHargeisaSuperMarket.png" alt="Screenshot of the Hargeisa Super-market web app"
+                   loading="lazy" onerror="this.style.display='none'">
             </div>
-          </div>
-          <p>
-            A web application for running a supermarket, with a Somali-language
-            interface. I built it on my own to practise full-stack development:
-            selling at the till, registering customers and keeping track of stock
-            in one place.
-          </p>
-
-          <div class="project__grid">
-            <div>
-              <h4>Features</h4>
-              <ul class="checklist">
-                <li>Dashboard with low-stock alerts</li>
-                <li>Point of sale (POS) with a shopping cart and checkout</li>
-                <li>Customer registration with Regular and Gold cards</li>
-                <li>Customer and product lists</li>
-                <li>Branch selection</li>
-                <li>Dark and light mode, mobile-friendly navigation</li>
-              </ul>
+            <span class="badge badge--studied">Practice project</span>
+            <h3>Hargeisa Super-market Web App</h3>
+            <p>
+              A Somali-language supermarket app with a dashboard, point of sale,
+              customer registration and low-stock alerts.
+            </p>
+            <div class="tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Node.js</span>
             </div>
-            <div>
-              <h4>Technology</h4>
-              <div class="tags">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-                <span>Node.js</span>
-                <span>GitHub Pages</span>
-              </div>
-              <h4>What it taught me</h4>
-              <p class="small">
-                How to turn a real business process (selling, customers, stock) into
-                screens and features, and how the front end and a Node.js server
-                fit together.
-              </p>
+            <div class="project__actions">
+              <a class="btn btn--primary" href="https://suhaib-dev.github.io/HargisaSuperMarket/" target="_blank" rel="noopener">Live View →</a>
             </div>
-          </div>
+          </article>
 
-          <p style="margin-top: 22px;">
-            <a class="btn btn--primary" href="https://suhaib-dev.github.io/HargisaSuperMarket/" target="_blank" rel="noopener">View live demo →</a>
-          </p>
-        </article>
+          <!-- ===== Laas-Geel Restaurant ===== -->
+          <article class="project project--card reveal">
+            <!-- Screenshot: upload as laasgeel.png next to index.html -->
+            <div class="project__shot">
+              <span class="project__shot-fallback" aria-hidden="true">🍽️<small>Laas-Geel Restaurant</small></span>
+              <img src="laasgeel.png" alt="Screenshot of the Laas-Geel Restaurant website"
+                   loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <span class="badge badge--studied">Team project</span>
+            <h3>Laas-Geel Restaurant Website</h3>
+            <p>
+              A responsive restaurant website with a video header, filterable menu,
+              services, chef profiles and email table booking. Built by a team of two.
+            </p>
+            <div class="tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+            <div class="project__actions">
+              <a class="btn btn--primary" href="https://suhaib-dev.github.io/Laas-GeelRestaurent2/" target="_blank" rel="noopener">Live View →</a>
+            </div>
+          </article>
+
+          <!-- ===== Telesom (training project) ===== -->
+          <article class="project project--card reveal">
+            <!-- Screenshot: upload as telesom.png next to index.html -->
+            <div class="project__shot">
+              <span class="project__shot-fallback" aria-hidden="true">📡<small>Telesom Training Project</small></span>
+              <img src="telesom.png" alt="Screenshot of the Telesom training website"
+                   loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <span class="badge badge--learning">Training project · Unofficial</span>
+            <h3>Telesom Website Concept</h3>
+            <p>
+              A Somali-language telecom website inspired by Telesom, built for
+              learning purposes only. It is not an official Telesom website and is
+              not affiliated with the company.
+            </p>
+            <div class="tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+            <div class="project__actions">
+              <a class="btn btn--primary" href="https://suhaib-dev.github.io/TelesomCompany/" target="_blank" rel="noopener">Live View →</a>
+            </div>
+          </article>
+
+        </div>
 
         <article class="project project--next reveal">
           <h3>This portfolio website</h3>
           <p class="small">
-            My first public web project, written by hand with HTML, CSS and
-            JavaScript and hosted for free on GitHub Pages.
+            My first public web project, written with HTML, CSS and JavaScript
+            and hosted for free on GitHub Pages.
           </p>
         </article>
       </div>
